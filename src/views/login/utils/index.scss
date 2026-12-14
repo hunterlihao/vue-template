@@ -6,19 +6,14 @@
   width: 100%;
   height: 100vh;
   overflow: hidden;
-  background: url('@/assets/images/back.jpeg') no-repeat;
+  background: url('@/assets/images/login_bg.png') no-repeat center center;
   background-size: cover;
 
-  &::before {
+  // 粒子动效画布层（位于表单之下、背景之上）
+  .particles-bg {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     z-index: 1;
-    width: 100%;
-    height: 100%;
-    content: '';
-    background: rgb(0 0 0 / 30%);
-    backdrop-filter: blur(2px);
   }
 
   .login_form_wrapper {
@@ -35,16 +30,15 @@
     width: 450px;
     max-width: 90%;
     padding: 40px 50px;
-    background: url('@/assets/images/login_form.png') no-repeat;
-    background-size: cover;
+    background: #fff;
     border-radius: 12px;
-    box-shadow: 0 15px 35px rgb(0 0 0 / 50%);
+    box-shadow: 0 15px 35px rgb(0 41 79 / 15%);
     transform: translateY(0);
     transition: all 0.3s ease;
     animation: fade-in 0.8s ease-out;
 
     &:hover {
-      box-shadow: 0 20px 40px rgb(0 0 0 / 60%);
+      box-shadow: 0 20px 40px rgb(0 41 79 / 22%);
       transform: translateY(-5px);
     }
 
@@ -55,16 +49,15 @@
         margin-bottom: 10px;
         font-size: 42px;
         font-weight: 600;
-        color: white;
+        color: #1891ff;
         text-align: center;
-        text-shadow: 0 2px 4px rgb(0 0 0 / 30%);
       }
 
       h2 {
         margin: 15px 0 0;
         font-size: 18px;
         font-weight: 400;
-        color: rgb(255 255 255 / 90%);
+        color: #8c8c8c;
         text-align: center;
         letter-spacing: 0.5px;
       }
@@ -89,12 +82,12 @@
     }
 
     .el-input {
-      --el-input-bg-color: rgb(255 255 255 / 15%);
-      --el-input-border-color: rgb(255 255 255 / 20%);
-      --el-input-hover-border-color: rgb(255 255 255 / 40%);
-      --el-input-focus-border-color: rgb(255 255 255 / 60%);
-      --el-input-text-color: rgb(255 255 255 / 90%);
-      --el-input-placeholder-color: rgb(255 255 255 / 60%);
+      --el-input-bg-color: #fff;
+      --el-input-border-color: #d9d9d9;
+      --el-input-hover-border-color: #8cc6ff;
+      --el-input-focus-border-color: #1891ff;
+      --el-input-text-color: #333;
+      --el-input-placeholder-color: #999;
 
       :deep(.el-input__wrapper) {
         padding: 0 15px;
@@ -138,7 +131,7 @@
 
       :deep(.el-input__icon) {
         font-size: 18px;
-        color: rgb(255 255 255 / 70%);
+        color: #999;
       }
     }
 
@@ -149,13 +142,14 @@
       font-size: 16px;
       font-weight: 500;
       letter-spacing: 1px;
-      background: linear-gradient(135deg, #42b983, #33a06f);
+      background: #1891ff;
       border: none;
       border-radius: 8px;
       transition: all 0.3s ease;
 
       &:hover {
-        box-shadow: 0 5px 15px rgb(66 185 131 / 40%);
+        background: #2f9bff;
+        box-shadow: 0 5px 15px rgb(24 145 255 / 35%);
         transform: translateY(-2px);
       }
 
@@ -167,7 +161,7 @@
     .form_footer {
       margin-top: 20px;
       font-size: 14px;
-      color: rgb(255 255 255 / 80%);
+      color: #8c8c8c;
       text-align: center;
       opacity: 0;
       animation: slide-up 0.5s ease 0.5s forwards;
@@ -175,12 +169,12 @@
       a {
         margin-left: 5px;
         font-weight: 500;
-        color: #42b983;
+        color: #1891ff;
         text-decoration: none;
         transition: all 0.3s ease;
         
         &:hover {
-          color: #5ccb9a;
+          color: #2f9bff;
           text-decoration: underline;
         }
       }
@@ -222,9 +216,9 @@
   padding: 0 10px;
   overflow: hidden;
   cursor: pointer;
-  background: rgb(255 255 255 / 20%);
+  background: #f5f7fa;
   border-radius: 0 8px 8px 0;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 20%);
+  box-shadow: 0 0 0 1px #d9d9d9;
   transition: all 0.3s ease;
   
   &::before {
@@ -234,14 +228,14 @@
     width: 100%;
     height: 100%;
     content: '';
-    background: rgb(255 255 255 / 10%);
+    background: rgb(24 145 255 / 8%);
     transform: translateX(-100%);
     transition: transform 0.3s ease;
   }
   
   &:hover {
-    background: rgb(255 255 255 / 25%);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 40%);
+    background: #eef5ff;
+    box-shadow: 0 0 0 1px #8cc6ff;
     
     &::before {
       transform: translateX(0);
@@ -254,7 +248,7 @@
   }
   
   &:active {
-    background: rgb(255 255 255 / 30%);
+    background: #e3efff;
   }
 }
 

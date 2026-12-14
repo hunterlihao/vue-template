@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, reactive, ref } from 'vue';
+import { onMounted, onUnmounted, reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElNotification, type FormInstance } from 'element-plus';
 //引入获取当前时间的函数
@@ -11,6 +11,93 @@ import { useTabsStore } from '@/store/modules/tabs.ts';
 //引入登录表单校验规则
 import { loginRules } from './utils/rule';
 import { getCaptchaApi, loginApi } from '@/api/user';
+
+// 粒子动效（particles.js）类型声明
+type ParticleInstance = {
+  pJS?: { fn?: { vendors?: { destroypJS?: () => void } } };
+};
+type ParticlesWindow = Window & {
+  particlesJS?: (id: string, config: unknown) => void;
+  pJSDom?: ParticleInstance[];
+};
+const pxWindow = window as unknown as ParticlesWindow;
+
+// 粒子动效配置：还原自原系统登录页（颜色主题 #1891ff）
+const particlesConfig = {
+  particles: {
+    number: { value: 80, density: { enable: true, value_area: 800 } },
+    color: { value: '#1891ff' },
+    shape: {
+      type: 'circle',
+      stroke: { width: 0, color: '#000000' },
+      polygon: { nb_sides: 5 },
+    },
+    opacity: {
+      value: 0.5,
+      random: false,
+      anim: { enable: false, speed: 1, opacity_min: 0.1, sync: false },
+    },
+    size: {
+      value: 5,
+      random: true,
+      anim: { enable: false, speed: 40, size_min: 0.1, sync: false },
+    },
+    line_linked: {
+      enable: true,
+      distance: 150,
+      color: '#1891ff',
+      opacity: 0.4,
+      width: 1,
+    },
+    move: {
+      enable: true,
+      speed: 6,
+      direction: 'none',
+      random: false,
+      straight: false,
+      out_mode: 'out',
+      attract: { enable: false, rotateX: 600, rotateY: 1200 },
+    },
+  },
+  interactivity: {
+    detect_on: 'canvas',
+    events: {
+      onhover: { enable: true, mode: 'repulse' },
+      onclick: { enable: true, mode: 'push' },
+      resize: true,
+    },
+    modes: {
+      grab: { distance: 400, line_linked: { opacity: 1 } },
+      bubble: { distance: 400, size: 40, duration: 2, opacity: 8, speed: 3 },
+      repulse: { distance: 200 },
+      push: { particles_nb: 4 },
+      remove: { particles_nb: 2 },
+    },
+  },
+  retina_detect: true,
+};
+
+// 动态加载粒子库，仅在登录页需要时加载，避免影响其它页面
+const loadParticles = (): Promise<void> =>
+  new Promise((resolve, reject) => {
+    if (pxWindow.particlesJS) {
+      resolve();
+      return;
+    }
+    const existed = document.querySelector<HTMLScriptElement>(
+      'script[data-particles]',
+    );
+    if (existed) {
+      existed.addEventListener('load', () => resolve());
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = '/particles.min.js';
+    script.setAttribute('data-particles', '1');
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('particles.min.js 加载失败'));
+    document.head.appendChild(script);
+  });
 
 const { setUserId, setNickName, setToken, setAvatar } = useUserStore(); //获取el-form组件
 const tabsStore = useTabsStore();
@@ -35,8 +122,27 @@ const captcha = ref({
   image: '',
   key: '',
 });
-onMounted(() => {
+onMounted(async () => {
   getCaptcha();
+  // 初始化登录页背景粒子动效
+  try {
+    await loadParticles();
+    pxWindow.particlesJS?.('particles-js', particlesConfig);
+  } catch {
+    // 粒子库加载失败不影响登录功能，忽略
+  }
+});
+
+// 离开登录页时销毁粒子实例，避免动画残留
+onUnmounted(() => {
+  pxWindow.pJSDom?.forEach((item) => {
+    try {
+      item.pJS?.fn?.vendors?.destroypJS?.();
+    } catch {
+      // 忽略销毁异常
+    }
+  });
+  pxWindow.pJSDom = [];
 });
 // 获取验证码
 const getCaptcha = async () => {
@@ -96,6 +202,8 @@ const rules = loginRules;
 
 <template>
   <div class="login_container">
+    <!-- 背景粒子动效画布 -->
+    <div id="particles-js" class="particles-bg"></div>
     <div class="login_form_wrapper">
       <!-- 登录的表单 -->
       <el-form
