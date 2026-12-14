@@ -25,7 +25,7 @@ const pxWindow = window as unknown as ParticlesWindow;
 // 粒子动效配置：还原自原系统登录页（颜色主题 #1891ff）
 const particlesConfig = {
   particles: {
-    number: { value: 80, density: { enable: true, value_area: 800 } },
+    number: { value: 120, density: { enable: true, value_area: 800 } },
     color: { value: '#1891ff' },
     shape: {
       type: 'circle',
